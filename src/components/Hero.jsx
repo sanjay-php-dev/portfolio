@@ -1,22 +1,45 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
+const API_URL = "http://127.0.0.1:8000/api/options";
+
 function Hero() {
-  
+
+    const [designation, setDesignation] = useState({});
+
+    useEffect(() => {
+        fetchDesignation();
+    }, []);
+
+    const fetchDesignation = async () => {
+        try {
+            const response = await fetch(API_URL);
+            if (!response.ok) {
+                throw new Error("Failed to fetch designation.");
+            }
+            const result = await response.json();
+            setDesignation(result?.data?.designation || {});
+        }catch (error) {
+            console.error("Error fetching designation:", error);
+        }   
+    };
+    
     const clients = [
-        "clients-1.webp",
-        "clients-2.webp",
-        "clients-3.webp",
-        "clients-4.webp",
-        "clients-5.webp",
-        "clients-6.webp",
-        "clients-7.webp",
-        "clients-8.webp",
+        "codeigniter.png",
+        "laravel.png",
+        "wordpress.png",
+        "mysql.jpg",
+        "rest_api.png",
+        "jQuery.png",
+        "Bootstrap.png",
+        "github.png",
     ];
+
+
 
   return (
     <>
@@ -28,18 +51,10 @@ function Hero() {
             <div className="col-lg-6 order-2 order-lg-1
                             d-flex flex-column justify-content-center">
 
-                <h1>PHP & Laravel Developer</h1>
+                <small>Hello, I am</small>
+                <h1>{designation.name}</h1>
 
-                <p>
-                Experienced in developing dynamic web applications,
-                REST APIs and database-driven solutions.
-                </p>
-
-                <div className="d-flex">
-                <a href="#projects" className="btn-get-started">
-                    View Projects
-                </a>
-                </div>
+                <p>{designation.short_bio}</p>
 
             </div>
 
@@ -56,7 +71,7 @@ function Hero() {
 
         </section>
         
-        <section id="clients" className="clients section">
+        <section id="clients" className="clients section light-background">
             <div className="container" data-aos="zoom-in">
                 <Swiper
                     modules={[Autoplay]}

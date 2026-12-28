@@ -56,7 +56,7 @@ function Header() {
           className="logo d-flex align-items-center me-auto"
           onClick={() => setMobileMenu(false)}
         >
-          <h1 className="sitename">My Portfolio</h1>
+          <h1 className="sitename">SK Tech</h1>
         </a>
 
         {/* Navigation */}

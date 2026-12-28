@@ -1,15 +1,35 @@
+import React, { useState, useEffect } from "react";
+
+const API_URL = "http://127.0.0.1:8000/api/options";
 
 const Contact = () => {
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const [contactInfo, setContactInfo] = useState({});
 
-    // Connect this form to your Laravel contact API.
-    // Example: POST /api/contact
+  useEffect(() => {
+    fetchContactInfo();
+  }, []);
+
+  const fetchContactInfo = async () => {
+    try {
+      const response = await fetch(API_URL);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch contact info.");
+      }
+
+      const result = await response.json();
+
+      setContactInfo(result?.data?.contact || {});
+
+    } catch (error) {
+      console.error("Error fetching contact info:", error);
+    }
   };
+  
 
   return (
-    <section id="contact" className="contact section light-background">
+    <section id="contact" className="contact section">
 
       <div className="container section-title" data-aos="fade-up">
         <h2>Contact</h2>
@@ -28,7 +48,7 @@ const Contact = () => {
                     <i className="bi bi-geo-alt flex-shrink-0"></i>
                     <div>
                     <h3>Location</h3>
-                    <p>Rajkot, Gujarat, India</p>
+                    <p> {contactInfo.location}</p>
                     </div>
                 </div>
             </div>
@@ -38,7 +58,7 @@ const Contact = () => {
                 <i className="bi bi-envelope flex-shrink-0"></i>
                 <div>
                   <h3>Email</h3>
-                  <p>your-email@example.com</p>
+                  <p><a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a></p>
                 </div>
               </div>
             </div>
@@ -48,7 +68,7 @@ const Contact = () => {
                 <i className="bi bi-telephone flex-shrink-0"></i>
                 <div>
                   <h3>Phone</h3>
-                  <p>+91 XXXXXXXXXX</p>
+                  <p><a href={`tel:${contactInfo.phone}`}>{contactInfo.phone}</a></p>
                 </div>
               </div>
 

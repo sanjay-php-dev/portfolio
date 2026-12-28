@@ -29,7 +29,7 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="services section light-background">
+    <section id="services" className="services section">
 
       <div className="container section-title" data-aos="fade-up">
         <h2>Services</h2>

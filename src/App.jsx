@@ -25,7 +25,32 @@ function App() {
       selector: ".glightbox"
     });
 
-  }, []);
+    const toggleScrolled = () => {
+      const hero = document.getElementById("hero");
+      const header = document.getElementById("header");
+
+      if (!hero) return;
+
+      const headerHeight = header?.offsetHeight || 0;
+      const heroBottom = hero.getBoundingClientRect().bottom;
+
+      document.body.classList.toggle(
+        "scrolled",
+        heroBottom <= headerHeight + 20
+      );
+    };
+
+    toggleScrolled();
+
+    window.addEventListener("scroll", toggleScrolled);
+    window.addEventListener("resize", toggleScrolled);
+
+  return () => {
+    window.removeEventListener("scroll", toggleScrolled);
+    window.removeEventListener("resize", toggleScrolled);
+    document.body.classList.remove("scrolled");
+  };
+}, []);
 
   return (
     <>
