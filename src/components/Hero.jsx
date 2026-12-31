@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
+import { API_ENDPOINTS } from "../config/api";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
-const API_URL = "http://127.0.0.1:8000/api/options";
+const API_URL = API_ENDPOINTS.OPTIONS;
 
 function Hero() {
 

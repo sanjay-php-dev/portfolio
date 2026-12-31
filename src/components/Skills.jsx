@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./Skills.css";
+import { API_ENDPOINTS } from "../config/api";
 
-const API_URL = "http://127.0.0.1:8000/api/skills";
+const API_URL = API_ENDPOINTS.SKILLS;
 
 const Skills = () => {
   const [skills, setSkills] = useState([]);

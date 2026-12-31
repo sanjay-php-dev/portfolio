@@ -3,9 +3,11 @@ import { useEffect, useRef, useState, useMemo } from "react";
 import Isotope from "isotope-layout";
 import imagesLoaded from "imagesloaded";
 import "./Portfolio.css";
+import { API_ENDPOINTS } from "../config/api";
 
-const API_URL = "http://127.0.0.1:8000/api/projects";
-const STORAGE_URL = "http://127.0.0.1:8000/storage/";
+const API_URL = API_ENDPOINTS.PROJECTS;
+
+const STORAGE_URL = API_ENDPOINTS.STORAGE;
 
 const getTechnologyClass = (technology) =>
   technology

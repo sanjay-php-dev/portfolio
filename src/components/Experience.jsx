@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from "react";
 import "./Experience.css";
+import { API_ENDPOINTS } from "../config/api";
 
-
-const API_URL = "http://127.0.0.1:8000/api/experiences";
+const API_URL = API_ENDPOINTS.EXPERIENCE;
 
 const Experience = () => {
   const [experiences, setExperiences] = useState([]);
