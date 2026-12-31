@@ -1,10 +1,17 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import Isotope from "isotope-layout";
 import imagesLoaded from "imagesloaded";
+import "./Portfolio.css";
 
 const API_URL = "http://127.0.0.1:8000/api/projects";
 const STORAGE_URL = "http://127.0.0.1:8000/storage/";
+
+const getTechnologyClass = (technology) =>
+  technology
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 function Portfolio() {
   const gridRef = useRef(null);
@@ -20,6 +27,7 @@ function Portfolio() {
     const fetchProjects = async () => {
       try {
         setLoading(true);
+        setError("");
 
         const response = await fetch(API_URL);
 
@@ -34,7 +42,6 @@ function Portfolio() {
           : result.data || [];
 
         setPortfolioItems(projects);
-
       } catch (err) {
         console.error("Portfolio API Error:", err);
         setError(err.message);
@@ -46,26 +53,37 @@ function Portfolio() {
     fetchProjects();
   }, []);
 
-  // Generate dynamic technology filters
+  // Fixed technology filters
   const filters = [
-    { label: "All", value: "*" },
-    ...Array.from(
-      new Map(
-        portfolioItems.map((item) => [
-          item.technology_name,
-          {
-            label: item.technology_name,
-            value: `.filter-${item.technology_name
-              ?.toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/^-|-$/g, "")}`,
-          },
-        ])
-      ).values()
-    ),
+      { label: "All", value: "*" },
+      { label: "PHP", value: ".filter-php" },
+      { label: "CodeIgniter", value: ".filter-codeigniter" },
+      { label: "Laravel", value: ".filter-laravel" },
+      { label: "WordPress", value: ".filter-wordpress" },
   ];
 
-  // Initialize Isotope after API data is loaded
+  // Generate unique technology filters
+  // const filters = useMemo(() => {
+  //   const technologies = [
+  //     ...new Set(
+  //       portfolioItems.flatMap((item) =>
+  //         Array.isArray(item.technologies)
+  //           ? item.technologies
+  //           : []
+  //       )
+  //     ),
+  //   ];
+
+  //   return [
+  //     { label: "All", value: "*" },
+  //     ...technologies.map((technology) => ({
+  //       label: technology,
+  //       value: `.filter-${getTechnologyClass(technology)}`,
+  //     })),
+  //   ];
+  // }, [portfolioItems]);
+
+  // Initialize Isotope after projects are loaded
   useEffect(() => {
     const grid = gridRef.current;
 
@@ -102,7 +120,7 @@ function Portfolio() {
     };
   }, [portfolioItems, loading]);
 
-  // Apply selected filter
+  // Apply selected technology filter
   useEffect(() => {
     if (isotopeRef.current) {
       isotopeRef.current.arrange({
@@ -116,11 +134,8 @@ function Portfolio() {
 
       {/* Section Title */}
       <div className="container section-title" data-aos="fade-up">
-        <h2>Portfolio</h2>
-        <p>
-          Necessitatibus eius consequatur ex aliquid fuga eum quidem
-          sint consectetur velit
-        </p>
+        <h2>Featured Projects</h2>
+        <p> Explore some of my projects, showcasing my experience in web development and modern technologies. </p>
       </div>
 
       <div className="container">
@@ -141,9 +156,10 @@ function Portfolio() {
             </div>
           )}
 
+          {/* Projects */}
           {!loading && !error && portfolioItems.length > 0 && (
             <>
-              {/* Dynamic Technology Filters */}
+              {/* Technology Filters */}
               <ul
                 className="portfolio-filters isotope-filters"
                 data-aos="fade-up"
@@ -165,7 +181,7 @@ function Portfolio() {
                 ))}
               </ul>
 
-              {/* Portfolio Items */}
+              {/* Project Grid */}
               <div
                 ref={gridRef}
                 className="row gy-4 isotope-container"
@@ -173,13 +189,16 @@ function Portfolio() {
                 data-aos-delay="200"
               >
                 {portfolioItems.map((item) => {
+                  const technologies = Array.isArray(item.technologies)
+                    ? item.technologies
+                    : [];
 
-                  const technologyClass = (
-                    item.technology_name || "other"
-                  )
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, "-")
-                    .replace(/^-|-$/g, "");
+                  const technologyClasses = technologies
+                    .map(
+                      (technology) =>
+                        `filter-${getTechnologyClass(technology)}`
+                    )
+                    .join(" ");
 
                   const imagePath = item.image
                     ? `${STORAGE_URL}${item.image}`
@@ -187,46 +206,95 @@ function Portfolio() {
 
                   return (
                     <div
-                      key={item.id}
-                      className={`col-lg-4 col-md-6 portfolio-item isotope-item filter-${technologyClass}`}
+                      key={item.slug}
+                      className={`col-lg-4 col-md-6 portfolio-item isotope-item ${technologyClasses}`}
                     >
-                      <img
-                        src={imagePath}
-                        className="img-fluid"
-                        alt={item.title}
-                        onError={(e) => {
-                          e.currentTarget.src =
-                            "/assets/img/portfolio/default.webp";
-                        }}
-                      />
+                      <div className="project-card">
 
-                      <div className="portfolio-info">
+                        {/* Project Image */}
+                        <div className="project-image">
 
-                        <h4>{item.title}</h4>
+                          <img
+                            src={imagePath}
+                            className="img-fluid"
+                            alt={item.title}
+                            loading="lazy"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src =
+                                "/assets/img/portfolio/default.webp";
+                            }}
+                          />
 
-                        <p>{item.description}</p>
+                          {/* Image Preview */}
+                          <a
+                            href={imagePath}
+                            title={item.title}
+                            className="glightbox project-image-preview"
+                            aria-label={`Preview ${item.title}`}
+                          >
+                            <i className="bi bi-zoom-in"></i>
+                          </a>
 
-                        {/* Image Preview */}
-                        <a
-                          href={imagePath}
-                          title={item.title}
-                          data-gallery={`portfolio-gallery-${technologyClass}`}
-                          className="glightbox preview-link"
-                        >
-                          <i className="bi bi-zoom-in"></i>
-                        </a>
+                        </div>
 
-                        {/* Project Website */}
-                        <a
-                          href={item.project_url || "#"}
-                          title="Visit Project"
-                          className="details-link"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <i className="bi bi-link-45deg"></i>
-                        </a>
+                        {/* Project Details */}
+                        <div className="project-content">
 
+                          <h4 className="project-title">
+                            {item.title}
+                          </h4>
+
+                          {/* Technology Tags */}
+                          {technologies.length > 0 && (
+                            <div className="project-technologies">
+                              {technologies.map((technology) => (
+                                <span
+                                  key={technology}
+                                  className="technology-tag"
+                                >
+                                  {technology}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Description */}
+                          {item.description && (
+                            <p className="project-description">
+                              {item.description}
+                            </p>
+                          )}
+
+                          {/* Project Actions */}
+                          <div className="project-actions">
+
+                            {/* View Project - Image Preview */}
+                            <a
+                              href={imagePath}
+                              title={item.title}
+                              className="glightbox btn-view-project"
+                            >
+                              <i className="bi bi-eye"></i>
+                              View Project
+                            </a>
+
+                            {/* Live Website */}
+                            {item.project_url && (
+                              <a
+                                href={item.project_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="btn-live-site"
+                              >
+                                Live Site
+                                <i className="bi bi-arrow-up-right"></i>
+                              </a>
+                            )}
+
+                          </div>
+
+                        </div>
                       </div>
                     </div>
                   );

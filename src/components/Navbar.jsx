@@ -7,8 +7,8 @@ function Header() {
   const navLinks = [
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
+    { id: 'experience', label: 'Experience' },
     { id: 'skills', label: 'Skills' },
-    { id: 'services', label: 'Services' },
     { id: 'portfolio', label: 'Projects' },
   ]
 
@@ -56,7 +56,7 @@ function Header() {
           className="logo d-flex align-items-center me-auto"
           onClick={() => setMobileMenu(false)}
         >
-          <h1 className="sitename">SK Tech</h1>
+          <h1 className="sitename">Sanjay Khakhadiya</h1>
         </a>
 
         {/* Navigation */}

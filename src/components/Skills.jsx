@@ -1,19 +1,14 @@
-
-import { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
+import "./Skills.css";
 
 const API_URL = "http://127.0.0.1:8000/api/skills";
 
 const Skills = () => {
   const [skills, setSkills] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
-  // Fetch skills from Laravel API
   useEffect(() => {
     const fetchSkills = async () => {
       try {
-        setLoading(true);
-
         const response = await fetch(API_URL);
 
         if (!response.ok) {
@@ -22,22 +17,9 @@ const Skills = () => {
 
         const result = await response.json();
 
-        const skillData = Array.isArray(result)
-          ? result
-          : result.data || [];
-
-        // Only active skills and sort by sort_order
-        const activeSkills = skillData
-          .filter((skill) => skill.is_active)
-          .sort((a, b) => a.sort_order - b.sort_order);
-
-        setSkills(activeSkills);
-
-      } catch (err) {
-        console.error("Skills API Error:", err);
-        setError(err.message || "Something went wrong.");
-      } finally {
-        setLoading(false);
+        setSkills(result?.data || []);
+      } catch (error) {
+        console.error("Error fetching skills:", error);
       }
     };
 
@@ -45,84 +27,61 @@ const Skills = () => {
   }, []);
 
   return (
-    <section id="skills" className="skills section light-background">
+    <section id="skills" className="skills section">
 
-      <div className="container" data-aos="fade-up" data-aos-delay="100">
-        <div className="row">
+      <div className="container section-title" data-aos="fade-up">
+        <h2>Technical Expertise</h2>
+        <p> Technologies, frameworks, tools and development practices I work with</p>
+      </div>
 
-          {/* Skills Illustration */}
-          <div className="col-lg-6 d-flex align-items-center">
-            <img
-              src="/assets/img/illustration/illustration-10.webp"
-              className="img-fluid"
-              alt="Technical Skills"
-            />
-          </div>
+      <div className="container">
+        <div className="row g-4">
 
-          {/* Skills Content */}
-          <div className="col-lg-6 pt-4 pt-lg-0 content">
+          {skills.map((service, index) => (
+            <div
+              className="col-lg-4 col-md-6 col-12 d-flex"
+              data-aos="fade-up"
+              data-aos-delay={(index + 1) * 100}
+              key={service.id ?? service.category}
+            >
+              <div className="expertise-card">
 
-            <h3>My Technical Skills</h3>
+                <div className="expertise-icon">
+                  <i className={service.icon}></i>
+                </div>
 
-            <p className="fst-italic">
-              Experienced in developing dynamic web applications,
-              REST APIs and responsive user interfaces using modern
-              web technologies.
-            </p>
+                <h4 className="expertise-title">
+                  {service.category}
+                </h4>
 
-            {/* Loading */}
-            {loading && (
-              <p>Loading skills...</p>
-            )}
+                <div className="tech-badges">
+                  {(service.skills || "")
+                    .split(",")
+                    .map((tech) => tech.trim())
+                    .filter(Boolean)
+                    .map((tech, techIndex) => (
+                      <span
+                        className="tech-badge"
+                        key={techIndex}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                </div>
 
-            {/* Error */}
-            {!loading && error && (
-              <div className="alert alert-danger">
-                {error}
-              </div>
-            )}
-
-            {/* Skills Progress Bars */}
-            {!loading && !error && skills.length > 0 && (
-              <div className="skills-content skills-animation">
-
-                {skills.map((skill) => (
-                  <div className="progress" key={skill.id}>
-
-                    <span className="skill">
-                      <span>{skill.name}</span>
-                      <i className="val">
-                        {skill.proficiency}%
-                      </i>
-                    </span>
-
-                    <div className="progress-bar-wrap">
-                      <div
-                        className="progress-bar"
-                        role="progressbar"
-                        style={{
-                          width: `${skill.proficiency}%`,
-                        }}
-                        aria-valuenow={skill.proficiency}
-                        aria-valuemin="0"
-                        aria-valuemax="100"
-                      ></div>
-                    </div>
-
-                  </div>
-                ))}
+                {service.short_description && (
+                  <p className="expertise-description">
+                    {service.short_description}
+                  </p>
+                )}
 
               </div>
-            )}
+            </div>
+          ))}
 
-            {/* No Skills */}
-            {!loading && !error && skills.length === 0 && (
-              <p>No skills found.</p>
-            )}
-
-          </div>
         </div>
       </div>
+
     </section>
   );
 };

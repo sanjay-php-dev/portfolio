@@ -1,0 +1,250 @@
+/* ================================
+   PROFESSIONAL EXPERIENCE
+================================ */
+
+.experience-timeline {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Individual Experience */
+.experience-item {
+  display: grid;
+  grid-template-columns: 180px 40px 1fr;
+  position: relative;
+  padding-bottom: 45px;
+}
+
+/* Last item */
+.experience-item:last-child {
+  padding-bottom: 0;
+}
+
+/* ================================
+   LEFT DATE COLUMN
+================================ */
+
+.experience-date {
+  padding-top: 5px;
+  padding-right: 20px;
+  text-align: right;
+}
+
+.experience-date span {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-color);
+  line-height: 1.6;
+}
+
+/* ================================
+   CENTER TIMELINE
+================================ */
+
+.experience-marker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.experience-marker::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: -45px;
+  width: 2px;
+  background: color-mix(
+    in srgb,
+    var(--accent-color),
+    transparent 75%
+  );
+}
+
+.experience-item:last-child .experience-marker::before {
+  display: none;
+}
+
+.marker-dot {
+  position: relative;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--background-color, #fff);
+  border: 3px solid var(--accent-color);
+  transition: 0.3s;
+}
+
+/* Current position marker */
+.experience-item.current .marker-dot {
+  background: var(--accent-color);
+  box-shadow: 0 0 0 5px color-mix(
+    in srgb,
+    var(--accent-color),
+    transparent 85%
+  );
+}
+
+/* ================================
+   RIGHT CONTENT COLUMN
+================================ */
+
+.experience-content {
+  padding: 0 0 5px 25px;
+}
+
+.experience-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.experience-content h3 {
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--heading-color);
+}
+
+/* Current Position Badge */
+.current-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 30px;
+  color: var(--accent-color);
+  background: color-mix(
+    in srgb,
+    var(--accent-color),
+    transparent 90%
+  );
+}
+
+.current-badge i {
+  font-size: 7px;
+}
+
+/* Company */
+.experience-company {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 17px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--default-color);
+}
+
+.experience-company i {
+  color: var(--accent-color);
+  font-size: 15px;
+}
+
+/* Responsibilities */
+.experience-responsibilities {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.experience-responsibilities li {
+  padding-left: 5px;
+  margin-bottom: 9px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--default-color);
+}
+
+.experience-responsibilities li::marker {
+  color: var(--accent-color);
+}
+
+/* Loading / Empty / Error */
+.experience-message {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--default-color);
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+
+  .experience-item {
+    grid-template-columns: 20px 1fr;
+    padding-bottom: 35px;
+  }
+
+  /* Hide desktop date column positioning */
+  .experience-date {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    padding: 0 0 10px 20px;
+  }
+
+  .experience-date span {
+    font-size: 13px;
+  }
+
+  /* Timeline */
+  .experience-marker {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .experience-marker::before {
+    top: 8px;
+    bottom: -35px;
+  }
+
+  .marker-dot {
+    width: 12px;
+    height: 12px;
+    margin-top: 3px;
+  }
+
+  /* Experience details */
+  .experience-content {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0 0 0 20px;
+  }
+
+  .experience-content h3 {
+    font-size: 19px;
+  }
+
+  .experience-header {
+    gap: 8px;
+  }
+
+  .experience-responsibilities li {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .experience-content h3 {
+    font-size: 18px;
+  }
+
+  .current-badge {
+    font-size: 10px;
+  }
+
+  .experience-company {
+    font-size: 14px;
+  }
+
+}

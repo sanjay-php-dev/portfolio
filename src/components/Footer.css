@@ -1,0 +1,263 @@
+/* ==============================
+   Contact Section
+============================== */
+
+.contact-footer {
+  background-color: #f8f9fa;
+  scroll-margin-top: 70px;
+  padding-bottom: 0px;
+}
+
+.contact-footer .section-heading {
+  padding: 0px 0 50px;
+}
+
+.contact-footer .section-heading h2 {
+  color: #37517e;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.contact-footer .heading-line {
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin: 0 auto 15px;
+  background-color: #47b2e4;
+  border-radius: 3px;
+}
+
+.contact-footer .section-heading p {
+  color: #555;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==============================
+   Footer Main Section
+============================== */
+
+.footer {
+  background-color: #37517e;
+  color: #fff;
+  padding-top: 45px;
+}
+
+.footer h3 {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.footer h4 {
+  position: relative;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+
+.footer h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 35px;
+  height: 2px;
+  background-color: #47b2e4;
+}
+
+.footer h5 {
+  color: #72d1fa;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+/* ==============================
+   About Footer
+============================== */
+
+.footer-about p {
+  max-width: 360px;
+  color: #dce5f3;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+
+/* ==============================
+   Contact & Social Links
+============================== */
+
+.footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-contact li,
+.footer-social li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #dce5f3;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.footer a {
+  color: #dce5f3;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: #72d1fa;
+}
+
+.footer-contact i,
+.footer-social i {
+  flex-shrink: 0;
+  color: #72d1fa;
+  font-size: 18px;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-social a:hover {
+  transform: translateX(4px);
+}
+
+/* ==============================
+   Copyright Section
+============================== */
+
+.footer-bottom {
+  /* background-color: #2d456c; */
+  background-color: rgba(40, 58, 90, 0.9);
+  margin-top: 35px;
+  padding: 15px 0;
+}
+
+.footer-bottom .copyright {
+  color: #dce5f3;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==============================
+   Back to Top
+============================== */
+
+.footer .back-to-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #47b2e4;
+  color: #fff;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.footer .back-to-top:hover,
+.footer .back-to-top:focus-visible {
+  background-color: #fff;
+  color: #37517e;
+  transform: translateY(-3px);
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #72d1fa;
+  outline-offset: 4px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==============================
+   Tablet
+============================== */
+
+@media (max-width: 991.98px) {
+  .footer {
+    padding-top: 35px;
+  }
+
+  .footer-about p {
+    max-width: 100%;
+  }
+}
+
+/* ==============================
+   Mobile
+============================== */
+
+@media (max-width: 767.98px) {
+  .contact-footer .section-heading {
+    padding: 35px 0 25px;
+  }
+
+  .contact-footer .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .contact-footer .section-heading p {
+    font-size: 15px;
+  }
+
+  .footer h3 {
+    font-size: 22px;
+  }
+
+  .footer h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .footer-about,
+  .footer-contact,
+  .footer-social {
+    padding-bottom: 10px;
+  }
+
+  .footer-bottom {
+    margin-top: 20px;
+  }
+
+  .footer-bottom .copyright {
+    margin-bottom: 12px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .footer a {
+    transition: none;
+  }
+}
+

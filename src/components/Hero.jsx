@@ -10,6 +10,7 @@ const API_URL = "http://127.0.0.1:8000/api/options";
 function Hero() {
 
     const [designation, setDesignation] = useState({});
+    const [resumeUrl , setResumeUrl] = useState("");
 
     useEffect(() => {
         fetchDesignation();
@@ -23,6 +24,7 @@ function Hero() {
             }
             const result = await response.json();
             setDesignation(result?.data?.designation || {});
+            setResumeUrl(result?.data?.social_links?.resume || "");
         }catch (error) {
             console.error("Error fetching designation:", error);
         }   
@@ -48,14 +50,29 @@ function Hero() {
         <div className="container">
             <div className="row gy-4">
 
-            <div className="col-lg-6 order-2 order-lg-1
-                            d-flex flex-column justify-content-center">
+            <div className="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center">
 
-                <small>Hello, I am</small>
-                <h1>{designation.name}</h1>
+                <h1>{designation.headline}</h1>
 
                 <p>{designation.short_bio}</p>
+                
+                <div className="d-flex">
 
+                    <a href="#portfolio" className="btn-get-started" target="_blank" rel="noopener noreferrer">
+                        View Projects
+                    </a>
+
+                    {resumeUrl && (
+                    <a
+                        href={resumeUrl}
+                        className="btn-get-started mx-4"
+                        // download
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        <i className="bi bi-download"></i> Download CV
+                        </a>
+                    )}
+                </div>
             </div>
 
             <div className="col-lg-6 order-1 order-lg-2 hero-img">
