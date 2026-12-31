@@ -4,6 +4,7 @@ import "./Experience.css";
 import { API_ENDPOINTS } from "../config/api";
 
 const API_URL = API_ENDPOINTS.EXPERIENCE;
+console.log("API_URL:", API_URL);
 
 const Experience = () => {
   const [experiences, setExperiences] = useState([]);

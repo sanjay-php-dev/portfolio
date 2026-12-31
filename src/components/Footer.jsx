@@ -3,6 +3,7 @@ import "./Footer.css";
 import { API_ENDPOINTS } from "../config/api";
 
 const API_URL = API_ENDPOINTS.OPTIONS;
+console.log("API_URL:", API_URL);
 
 function Footer() {
 

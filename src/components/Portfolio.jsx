@@ -6,6 +6,7 @@ import "./Portfolio.css";
 import { API_ENDPOINTS } from "../config/api";
 
 const API_URL = API_ENDPOINTS.PROJECTS;
+console.log("API_URL:", API_URL);
 
 const STORAGE_URL = API_ENDPOINTS.STORAGE;
 

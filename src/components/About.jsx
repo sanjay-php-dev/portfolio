@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { API_ENDPOINTS } from "../config/api";
 
 const API_URL = API_ENDPOINTS.OPTIONS;
+console.log("API_URL:", API_URL);
 
 const About = () => {
   const [aboutInfo, setAboutInfo] = useState("");

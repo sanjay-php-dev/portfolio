@@ -7,6 +7,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 const API_URL = API_ENDPOINTS.OPTIONS;
+console.log("API_URL:", API_URL); // Debugging line to check the API URL
 
 function Hero() {
 

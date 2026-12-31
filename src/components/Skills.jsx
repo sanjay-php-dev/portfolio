@@ -3,6 +3,7 @@ import "./Skills.css";
 import { API_ENDPOINTS } from "../config/api";
 
 const API_URL = API_ENDPOINTS.SKILLS;
+console.log("API_URL:", API_URL);
 
 const Skills = () => {
   const [skills, setSkills] = useState([]);
