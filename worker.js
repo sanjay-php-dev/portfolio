@@ -2,7 +2,6 @@ export default {
     async fetch(request, env) {
         const url = new URL(request.url);
 
-        // Forward API requests to Laravel
         if (url.pathname.startsWith('/api/')) {
 
             const apiUrl =
@@ -10,30 +9,42 @@ export default {
                 url.pathname +
                 url.search;
 
-            const headers = new Headers();
-            headers.set('Accept', 'application/json');
-
             try {
                 const response = await fetch(apiUrl, {
                     method: 'GET',
-                    headers: headers,
+                    headers: {
+                        'Accept': 'application/json'
+                    },
                     redirect: 'follow'
                 });
+
+                const contentType =
+                    response.headers.get('content-type') || '';
+
+                if (!contentType.includes('application/json')) {
+                    return Response.json({
+                        success: false,
+                        message: 'Backend returned a non-JSON response',
+                        status: response.status,
+                        contentType: contentType
+                    }, {
+                        status: 502
+                    });
+                }
 
                 return response;
 
             } catch (error) {
-                return Response.json(
-                    {
-                        success: false,
-                        message: 'API server unavailable'
-                    },
-                    { status: 502 }
-                );
+                return Response.json({
+                    success: false,
+                    message: 'API server unavailable',
+                    error: error.message
+                }, {
+                    status: 502
+                });
             }
         }
 
-        // Serve React frontend
         return env.ASSETS.fetch(request);
     }
 };
