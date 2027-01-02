@@ -5,5 +5,5 @@ export const API_ENDPOINTS = {
     EXPERIENCE: `${API_BASE_URL}/experiences`,
     OPTIONS: `${API_BASE_URL}/options`,
     SKILLS: `${API_BASE_URL}/skills`,
-    STORAGE: `${API_BASE_URL}/storage`,
+    STORAGE: `${API_BASE_URL.replace('/api', '')}/storage/`,
 };
